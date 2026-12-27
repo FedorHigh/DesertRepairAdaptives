@@ -1,0 +1,5 @@
+@font-face {
+  font-family: "Custom Cyrillic Display";
+  src: url("../assets/Custom_Cyrillic_Display.ttf") format("truetype");
+  font-display: swap;
+}
