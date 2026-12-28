@@ -1,4 +1,8 @@
-
+@font-face {
+  font-family: "Custom Cyrillic Display";
+  src: url("assets/Custom_Cyrillic_Display.ttf") format("truetype");
+  font-display: swap;
+}
 :root {
   color-scheme: light;
   --sand: #E5D9AA;
@@ -8,14 +12,12 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; min-height: 100%; background: var(--sand); }
-html {background-color: #FEBD31;}
 body { min-width: 0; }
 .poster { width: 100%; margin-inline: auto; background: var(--sand); overflow: hidden; }
 .poster-svg { display: none; width: 100%; height: auto; overflow: hidden; }
 
-
-/* настраиваем брейкпойнты */
-.poster-svg--mobile { display: block; aspect-ratio: 4425 / 6349; }
+/* Three original Figma compositions: proportional scale within each breakpoint. */
+.poster-svg--mobile { display: block; aspect-ratio: 2932 / 6358; }
 @media (min-width: 600px) and (max-width: 1023px) {
   .poster-svg--mobile { display: none; }
   .poster-svg--tablet { display: block; aspect-ratio: 4813 / 6349; }
@@ -25,7 +27,8 @@ body { min-width: 0; }
   .poster-svg--desktop { display: block; aspect-ratio: 10210 / 6380; }
 }
 
-/* настройки взаимодействия (через радио), подсветка активных штук */
+/* Native HTML controls inside the SVG: one radio per component.
+   The CSS :checked state persists until the page is reloaded. No scripting. */
 .interactive-instance { cursor: pointer; }
 .interactive-instance:focus-within {
   filter: drop-shadow(0 0 7px rgba(35,99,0,.7));
@@ -42,7 +45,7 @@ body { min-width: 0; }
   cursor: pointer;
 }
 
-/* кактусы */
+/* Cactus opens once on click, tap, or Space with keyboard focus. */
 .flower-layer, .plant-layer {
   pointer-events: none;
   transform-box: fill-box;
@@ -64,7 +67,9 @@ body { min-width: 0; }
   transform: scale(1) rotate(0deg);
 }
 
-/* растения  */
+/* Plants grow through four original states over cumulative hover time.
+   Leaving pauses the animation instead of resetting it; a tap or Space
+   checks the native radio and lets the plant finish growing. */
 .plant-layer {
   opacity: 0;
   animation-duration: var(--growth);
@@ -105,3 +110,10 @@ body { min-width: 0; }
   .flower-layer { transition-duration: 1ms; }
   .plant-layer { animation-duration: 1ms; }
 }
+
+/* Mobile only: render the exact background as an ordinary image, with a
+   transparent SVG overlay to preserve the original component registration. */
+.poster-mobile-wrap { position:relative; display:block; }
+.poster-mobile-background { display:block; width:100%; height:auto; }
+.poster-mobile-wrap .poster-svg--mobile { position:absolute; inset:0; width:100%; height:100%; }
+@media (min-width:600px) { .poster-mobile-wrap { display:none; } }
