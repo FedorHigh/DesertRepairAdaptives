@@ -12,17 +12,18 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; min-height: 100%; background: var(--sand); }
+html {background-color: #4BAD00;}
 body { min-width: 0; }
 .poster { width: 100%; margin-inline: auto; background: var(--sand); overflow: hidden; }
 .poster-svg { display: none; width: 100%; height: auto; overflow: hidden; }
 
 /* Three original Figma compositions: proportional scale within each breakpoint. */
 .poster-svg--mobile { display: block; aspect-ratio: 2932 / 6358; }
-@media (min-width: 600px) and (max-width: 1023px) {
+@media (min-width: 775px) and (max-width: 1650px) {
   .poster-svg--mobile { display: none; }
   .poster-svg--tablet { display: block; aspect-ratio: 4813 / 6349; }
 }
-@media (min-width: 1024px) {
+@media (min-width: 1651px) {
   .poster-svg--mobile { display: none; }
   .poster-svg--desktop { display: block; aspect-ratio: 10210 / 6380; }
 }
@@ -108,7 +109,7 @@ body { min-width: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .flower-layer { transition-duration: 1ms; }
-  .plant-layer { animation-duration: 1ms; }
+  .plant-layer { animation-duration: 0ms; }
 }
 
 /* Mobile only: render the exact background as an ordinary image, with a
